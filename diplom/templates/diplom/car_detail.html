@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ car.brand }} {{ car.model }} - AutoPrime</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <a href="{% url 'cars:home' %}" class="logo">AutoPrime</a>
+        <nav>
+            <ul>
+                <li><a href="{% url 'cars:home' %}#home">Главная</a></li>
+                <li><a href="{% url 'cars:home' %}#inventory">Автомобили</a></li>
+                <li><a href="{% url 'cars:home' %}#contact">Контакты</a></li>
+                
+                <!-- Добавьте эту строку -->
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'cars:favorites' %}">❤️ Избранное</a></li>
+                {% endif %}
+                
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'cars:my_ads' %}">Мои объявления</a></li>
+                    <li><a href="{% url 'cars:create_ad' %}" class="btn btn-primary">+ Разместить авто</a></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}" class="logout-form-wrapper">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline">Выход ({{ user.username }})</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}" class="btn btn-primary">Вход</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</header>
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <a href="{% url 'cars:home' %}" class="btn btn-outline" style="margin-bottom: 2rem;">← Назад к каталогу</a>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 3rem;">
+                <!-- Галерея изображений -->
+                <div>
+                    <div style="border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 1rem;">
+                        <img src="{{ car.display_image }}" alt="{{ car.brand }} {{ car.model }}" 
+                             style="width: 100%; height: 400px; object-fit: cover;" class="main-image">
+                    </div>
+                    {% if car.display_images|length > 1 %}
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                        {% for image in car.display_images %}
+                        <img src="{{ image }}" alt="{{ car.brand }} {{ car.model }}" 
+                             style="width: 100%; height: 100px; object-fit: cover; border-radius: var(--border-radius); cursor: pointer;"
+                             onclick="document.querySelector('.main-image').src = this.src">
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Информация об автомобиле -->
+                <div>
+                    <h1>{{ car.brand }} {{ car.model }} {{ car.year }}</h1>
+                    <div style="font-size: var(--font-size-2xl); color: var(--primary); font-weight: bold; margin: 1rem 0;">
+                        {{ car.price }} ₽
+                    </div>
+
+
+                    <div class="specs-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
+                        <div>
+                            <strong>Год:</strong> {{ car.year }}
+                        </div>
+                        <div>
+                            <strong>Пробег:</strong> {{ car.mileage }} км
+                        </div>
+                        <div>
+                            <strong>Трансмиссия:</strong> {{ car.get_transmission_display }}
+                        </div>
+                        <div>
+                            <strong>Топливо:</strong> {{ car.get_fuel_display }}
+                        </div>
+                        <div>
+                            <strong>Кузов:</strong> {{ car.get_body_type_display }}
+                        </div>
+                        <div>
+                            <strong>Состояние:</strong> {{ car.is_new|yesno:"Новый,С пробегом" }}
+                        </div>
+                        <div>
+                            <strong>Просмотры:</strong> {{ car.views }}
+                        </div>
+                        {% if car.owner %}
+                        <div>
+                            <strong>Продавец:</strong> {{ car.owner.username }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if car.description %}
+                    <div style="margin: 2rem 0;">
+                        <h3>Описание</h3>
+                        <p style="white-space: pre-line;">{{ car.description }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Блок с кнопками действий -->
+                    <div class="meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                        <div class="stats">
+                            <span class="eye">👁️ {{ car.views }} просмотров</span>
+                            <span class="likes-count">❤️ {{ car.likes }} нравится</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{% url 'cars:home' %}#contact" class="btn btn-primary">Связаться с нами</a>
+                            {% if user.is_authenticated %}
+                            <button class="like-btn {% if car.is_favorite %}active{% endif %}" 
+                                    data-car-id="{{ car.id }}" 
+                                    onclick="toggleFavorite({{ car.id }})"
+                                    style="padding: 0.5rem 1rem; border: 1px solid var(--primary); border-radius: var(--border-radius); background: {% if car.is_favorite %}var(--primary){% else %}transparent{% endif %}; color: {% if car.is_favorite %}white{% else %}var(--primary){% endif %}; cursor: pointer;">
+                                {% if car.is_favorite %}❤️ В избранном{% else %}🤍 В избранное{% endif %}
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="grid">
+                <div>
+                    <div class="logo">AutoPrime</div>
+                    <p>Ваш надежный источник премиальных подержанных автомобилей.</p>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <p>📞 +7 (495) 123-45-67</p>
+                    <p>✉️ info@autoprime.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для добавления/удаления из избранного
+        function toggleFavorite(carId) {
+            fetch(`/toggle-favorite/${carId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeBtn = document.querySelector(`[data-car-id="${carId}"]`);
+                    const likesCount = document.querySelector('.likes-count');
+                    
+                    if (data.is_favorite) {
+                        likeBtn.classList.add('active');
+                        likeBtn.innerHTML = '❤️ В избранном';
+                        likeBtn.style.background = 'var(--primary)';
+                        likeBtn.style.color = 'white';
+                    } else {
+                        likeBtn.classList.remove('active');
+                        likeBtn.innerHTML = '🤍 В избранное';
+                        likeBtn.style.background = 'transparent';
+                        likeBtn.style.color = 'var(--primary)';
+                    }
+                    
+                    if (likesCount) {
+                        likesCount.textContent = `❤️ ${data.likes_count} нравится`;
+                    }
+                    
+                    // Показываем всплывающее сообщение
+                    showNotification(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+
+        // Функция для показа уведомлений
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--primary);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: var(--border-radius);
+                z-index: 10000;
+                box-shadow: var(--box-shadow-lg);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное - AutoPrime</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <a href="{% url 'cars:home' %}" class="logo">AutoPrime</a>
+        <nav>
+            <ul>
+                <li><a href="{% url 'cars:home' %}">Главная</a></li>
+                
+                <!-- Эта строка уже должна быть -->
+                <li><a href="{% url 'cars:favorites' %}">❤️ Избранное</a></li>
+                
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'cars:my_ads' %}">Мои объявления</a></li>
+                    <li><a href="{% url 'cars:create_ad' %}" class="btn btn-primary">+ Разместить авто</a></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}" class="logout-form-wrapper">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline">Выход ({{ user.username }})</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}" class="btn btn-primary">Вход</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</header>
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <h2>❤️ Избранные автомобили</h2>
+            
+            {% if cars %}
+                <div class="cards">
+                    {% for car in cars %}
+                    <div class="card reveal" data-category="{{ car.body_type }}">
+                        <div class="media">
+                            <img src="{{ car.display_image }}" alt="{{ car.brand }} {{ car.model }}">
+                            {% if car.is_new %}
+                            <div class="badge">Новый</div>
+                            {% endif %}
+                            <div class="badge" style="background-color: var(--accent); top: auto; bottom: 1rem; left: auto; right: 1rem;">
+                                ❤️ В избранном
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="title">{{ car.brand }} {{ car.model }} {{ car.year }}</div>
+                                <div class="price">{{ car.price }} ₽</div>
+                            </div>
+                            <ul class="specs">
+                                <li><span class="dot"></span>{{ car.mileage }} км</li>
+                                <li><span class="dot"></span>{{ car.get_transmission_display }}</li>
+                                <li><span class="dot"></span>{{ car.get_fuel_display }}</li>
+                                <li><span class="dot"></span>{{ car.get_body_type_display }}</li>
+                            </ul>
+                            <div class="meta">
+                                <div class="stats">
+                                    <span class="eye">👁️ {{ car.views }} просмотров</span>
+                                    <span class="likes-count">❤️ {{ car.likes }}</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <a href="{% url 'cars:car_detail' car.id %}" class="btn btn-primary">Подробнее</a>
+                                    <button class="like-btn active" data-car-id="{{ car.id }}" onclick="toggleFavorite({{ car.id }})">
+                                        ❤️
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 3rem; background: var(--gray-100); border-radius: var(--border-radius);">
+                    <h3>В избранном пока нет автомобилей</h3>
+                    <p>Нажимайте на сердечко ❤️ у понравившихся автомобилей, чтобы добавить их сюда</p>
+                    <a href="{% url 'cars:home' %}" class="btn btn-primary">Перейти к каталогу</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <script>
+        // Функция для добавления/удаления из избранного
+        function toggleFavorite(carId) {
+            fetch(`/toggle-favorite/${carId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeBtn = document.querySelector(`[data-car-id="${carId}"]`);
+                    const likesCount = document.querySelector(`[data-car-id="${carId}"]`).closest('.meta').querySelector('.likes-count');
+                    
+                    if (data.is_favorite) {
+                        likeBtn.classList.add('active');
+                        likeBtn.innerHTML = '❤️';
+                    } else {
+                        likeBtn.classList.remove('active');
+                        likeBtn.innerHTML = '🤍';
+                        // Если на странице избранного - перезагружаем страницу
+                        if (window.location.pathname === '/favorites/') {
+                            location.reload();
+                        }
+                    }
+                    
+                    if (likesCount) {
+                        likesCount.textContent = `❤️ ${data.likes_count}`;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Если ошибка, перенаправляем на страницу входа
+                window.location.href = '/login/';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPrime - Премиальные подержанные автомобили</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<header>
+    <div class="container">
+        <a href="#home" class="logo">AutoPrime</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#inventory">Автомобили</a></li>
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#finance">Финансы</a></li>
+                
+                <!-- Добавьте эту строку -->
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'cars:favorites' %}">❤️ Избранное</a></li>
+                {% endif %}
+                
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'cars:my_ads' %}">Мои объявления</a></li>
+                    <li><a href="{% url 'cars:create_ad' %}" class="btn btn-primary" style="margin-left: 1rem;">+ Разместить авто</a></li>
+                    
+                    <li class="nav-auth-item">
+                        <div class="auth-section">
+                            <form method="post" action="{% url 'logout' %}" class="logout-form-wrapper">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline">Выход ({{ user.username }})</button>
+                            </form>
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="nav-auth-item">
+                        <div class="auth-section">
+                            <a href="{% url 'login' %}" class="btn btn-primary">Вход</a>
+                        </div>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Найдите автомобиль своей мечты сегодня</h1>
+      <p>Изучите наш премиальный выбор подержанных автомобилей с непревзойденными ценами и гарантией качества.</p>
+      <a href="#inventory" class="btn btn-primary">Смотреть автомобили</a>
+      <a href="#contact" class="btn btn-outline">Связаться с нами</a>
+    </div>
+  </section>
+
+    <section class="search">
+        <div class="container">
+            <form id="search-form" method="GET" action="{% url 'cars:home' %}">
+                <div class="search-row">
+                    <div class="filter-item">
+                        <label for="brand">Марка</label>
+                        <select id="brand" name="brand" class="form-control">
+                            <option value="">Любая</option>
+                            <option value="Toyota" {% if request.GET.brand == 'Toyota' %}selected{% endif %}>Toyota</option>
+                            <option value="Honda" {% if request.GET.brand == 'Honda' %}selected{% endif %}>Honda</option>
+                            <option value="Ford" {% if request.GET.brand == 'Ford' %}selected{% endif %}>Ford</option>
+                            <option value="BMW" {% if request.GET.brand == 'BMW' %}selected{% endif %}>BMW</option>
+                            <option value="Mercedes" {% if request.GET.brand == 'Mercedes' %}selected{% endif %}>Mercedes</option>
+                            <option value="Audi" {% if request.GET.brand == 'Audi' %}selected{% endif %}>Audi</option>
+                            <option value="Volkswagen" {% if request.GET.brand == 'Volkswagen' %}selected{% endif %}>Volkswagen</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="model">Модель</label>
+                        <input type="text" id="model" name="model" class="form-control" 
+                              placeholder="Camry" value="{{ request.GET.model }}">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="price">Макс. цена (₽)</label>
+                        <input type="number" id="price" name="price" class="form-control" 
+                              placeholder="2000000" value="{{ request.GET.price }}">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <button type="submit" class="btn btn-accent search-btn">Поиск</button>
+                        {% if request.GET.brand or request.GET.model or request.GET.price %}
+                        <a href="{% url 'cars:home' %}" class="btn btn-outline reset-btn">Сбросить</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Почему выбирают AutoPrime?</h2>
+      <div class="grid features">
+        <div class="feature">
+          <div class="icon">🚗</div>
+          <h3>Гарантия качества</h3>
+          <p>Каждый автомобиль проходит тщательную проверку для обеспечения безупречного состояния.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💰</div>
+          <h3>Лучшие цены</h3>
+          <p>Мы предлагаем конкурентные цены без скрытых комиссий и неожиданностей.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🔧</div>
+          <h3>Профессиональное обслуживание</h3>
+          <p>Наша команда сертифицированных механиков обеспечивает комплексную поддержку.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📱</div>
+          <h3>Простое финансирование</h3>
+          <p>Получите одобрение на финансирование быстро с помощью наших онлайн-инструментов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory" class="section inventory">
+      <div class="container">
+          <h2>Наши автомобили</h2>
+          <div class="filters">
+              <button class="active" data-filter="all">Все</button>
+              <button data-filter="sedan">Седаны</button>
+              <button data-filter="suv">Внедорожники</button>
+              <button data-filter="truck">Грузовики</button>
+              <button data-filter="luxury">Премиум</button>
+          </div>
+          <div class="cards">
+              {% for car in cars %}
+              <div class="card reveal" data-category="{{ car.body_type }}">
+                  <div class="media">
+                      <img src="{{ car.display_image }}" alt="{{ car.brand }} {{ car.model }}">
+                      {% if car.is_new %}
+                      <div class="badge">Новый</div>
+                      {% endif %}
+                      {% if car.owner %}
+                      <div class="badge" style="background-color: var(--accent); top: auto; bottom: 1rem;">Частное лицо</div>
+                      {% endif %}
+                  </div>
+                  <div class="card-body">
+                      <div class="row">
+                          <div class="title">{{ car.brand }} {{ car.model }} {{ car.year }}</div>
+                          <div class="price">{{ car.price }} ₽</div>
+                      </div>
+                      <ul class="specs">
+                          <li><span class="dot"></span>{{ car.mileage }} км</li>
+                          <li><span class="dot"></span>{{ car.get_transmission_display }}</li>
+                          <li><span class="dot"></span>{{ car.get_fuel_display }}</li>
+                          <li><span class="dot"></span>{{ car.get_body_type_display }}</li>
+                      </ul>
+                                  <div class="meta">
+                    <div class="stats">
+                        <span class="eye">👁️ {{ car.views }} просмотров</span>
+                        <span class="likes-count">❤️ {{ car.likes }}</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{% url 'cars:car_detail' car.id %}" class="btn btn-primary">Подробнее</a>
+                        <button class="like-btn {% if car.is_favorite %}active{% endif %}" 
+                                data-car-id="{{ car.id }}" 
+                                onclick="toggleFavorite({{ car.id }})">
+                            {% if car.is_favorite %}❤️{% else %}🤍{% endif %}
+                        </button>
+                    </div>
+                </div>
+
+
+                  </div>
+              </div>
+              {% empty %}
+              <div class="no-cars" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                  <h3>Автомобили не найдены</h3>
+                  <p>Попробуйте изменить параметры поиска или разместите свое объявление</p>
+                  {% if user.is_authenticated %}
+                  <a href="{% url 'cars:create_ad' %}" class="btn btn-primary">Разместить объявление</a>
+                  {% else %}
+                  <a href="{% url 'login' %}" class="btn btn-primary">Войдите чтобы разместить</a>
+                  {% endif %}
+              </div>
+              {% endfor %}
+          </div>
+          
+          {% if page_obj.has_other_pages %}
+          <div class="pagination">
+              {% if page_obj.has_previous %}
+              <a href="?page={{ page_obj.previous_page_number }}" class="page">‹</a>
+              {% endif %}
+              
+              {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+              <span class="page active">{{ num }}</span>
+              {% else %}
+              <a href="?page={{ num }}" class="page">{{ num }}</a>
+              {% endif %}
+              {% endfor %}
+              
+              {% if page_obj.has_next %}
+              <a href="?page={{ page_obj.next_page_number }}" class="page">›</a>
+              {% endif %}
+          </div>
+          {% endif %}
+      </div>
+  </section>
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <h2>Что говорят наши клиенты</h2>
+      <div class="grid">
+        <div class="testimonial">
+          <p class="quote">"AutoPrime сделал покупку автомобиля такой простой! Персонал был дружелюбным, и процесс был беспроблемным."</p>
+          <p class="author">- Иван Петров</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Отличный выбор и непревзойденные цены. Я нашел здесь автомобиль своей мечты!"</p>
+          <p class="author">- Мария Сидорова</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Очень рекомендую! Гарантия качества дала мне душевное спокойствие."</p>
+          <p class="author">- Алексей Козлов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="grid">
+        <div class="form">
+          <h3>Свяжитесь с нами</h3>
+          <form>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Имя" required>
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <textarea class="form-control" rows="5" placeholder="Сообщение" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+          </form>
+        </div>
+        <div class="info">
+          <h3>Контактная информация</h3>
+          <p><span class="icon">📍</span> ул. Главная, 123, Москва, Россия</p>
+          <p><span class="icon">📞</span> +7 (495) 123-45-67</p>
+          <p><span class="icon">✉️</span> info@autoprime.ru</p>
+          <p>Посетите нас или позвоните, чтобы узнать больше о наших автомобилях и услугах.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finance" class="section finance">
+    <div class="container">
+      <div class="grid">
+        <div class="calculator">
+          <h3>Калькулятор финансирования</h3>
+          <form>
+            <div class="form-group">
+              <label for="loan-amount">Сумма кредита</label>
+              <input type="number" id="loan-amount" class="form-control" placeholder="$" required>
+            </div>
+            <div class="form-group">
+              <label for="interest-rate">Процентная ставка (%)</label>
+              <input type="number" id="interest-rate" class="form-control" placeholder="%" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="loan-term">Срок кредита (лет)</label>
+              <input type="number" id="loan-term" class="form-control" placeholder="Лет" required>
+            </div>
+            <button type="submit" class="btn btn-accent">Рассчитать</button>
+          </form>
+          <div class="result" id="result">Ваш ежемесячный платеж появится здесь.</div>
+        </div>
+        <div class="info">
+          <h3>Варианты финансирования</h3>
+          <p>Мы предлагаем гибкие варианты финансирования, соответствующие вашему бюджету.</p>
+          <ul>
+            <li>Низкие процентные ставки</li>
+            <li>Быстрый процесс одобрения</li>
+            <li>Настраиваемые условия</li>
+            <li>Первоначальный взнос не требуется</li>
+          </ul>
+          <p>Свяжитесь с нами сегодня, чтобы начать!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="logo">AutoPrime</div>
+          <p>Ваш надежный источник премиальных подержанных автомобилей.</p>
+        </div>
+        <div>
+          <h4>Быстрые ссылки</h4>
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#inventory">Автомобили</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#testimonials">Отзывы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Поддержка</h4>
+          <ul>
+            <li><a href="#contact">Контакты</a></li>
+            <li><a href="#finance">Финансы</a></li>
+            <li><a href="#">Частые вопросы</a></li>
+            <li><a href="#">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Мы в соцсетях</h4>
+          <div class="social">
+            <a href="#"><span>📘</span></a>
+            <a href="#"><span>🐦</span></a>
+            <a href="#"><span>📷</span></a>
+            <a href="#"><span>💼</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 AutoPrime. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('.card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Reveal animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal');
+        }
+      });
+    });
+    cards.forEach(card => observer.observe(card));
+
+    // Finance calculator
+    const form = document.querySelector('#finance form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('loan-amount').value);
+      const rate = parseFloat(document.getElementById('interest-rate').value) / 100 / 12;
+      const term = parseFloat(document.getElementById('loan-term').value) * 12;
+      const payment = (amount * rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+      document.getElementById('result').textContent = `Ежемесячный платеж: $${payment.toFixed(2)}`;
+    });
+  </script>
+  <script>
+    // Функция для добавления/удаления из избранного
+    function toggleFavorite(carId) {
+        {% if user.is_authenticated %}
+            fetch(`/toggle-favorite/${carId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeBtn = document.querySelector(`[data-car-id="${carId}"]`);
+                    const likesCount = document.querySelector(`[data-car-id="${carId}"]`).closest('.meta').querySelector('.likes-count');
+                    
+                    if (data.is_favorite) {
+                        likeBtn.classList.add('active');
+                        likeBtn.innerHTML = '❤️';
+                        if (likeBtn.textContent.includes('В избранном')) {
+                            likeBtn.innerHTML = '❤️ В избранном';
+                            likeBtn.style.background = 'var(--primary)';
+                            likeBtn.style.color = 'white';
+                        }
+                    } else {
+                        likeBtn.classList.remove('active');
+                        likeBtn.innerHTML = '🤍';
+                        if (likeBtn.textContent.includes('В избранном')) {
+                            likeBtn.innerHTML = '🤍 В избранное';
+                            likeBtn.style.background = 'transparent';
+                            likeBtn.style.color = 'var(--primary)';
+                        }
+                    }
+                    
+                    if (likesCount) {
+                        likesCount.textContent = `❤️ ${data.likes_count}`;
+                    }
+                    
+                    // Показываем всплывающее сообщение
+                    showNotification(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        {% else %}
+            // Если пользователь не авторизован, перенаправляем на страницу входа
+            window.location.href = '{% url "login" %}';
+        {% endif %}
+    }
+
+    // Функция для показа уведомлений
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            z-index: 10000;
+            box-shadow: var(--box-shadow-lg);
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+</script>
+
+<script>
+// Функция для работы поиска
+document.addEventListener('DOMContentLoaded', function() {
+    const searchForm = document.getElementById('search-form');
+    
+    // Показ сообщения о результатах поиска
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasSearchParams = urlParams.has('brand') || urlParams.has('model') || urlParams.has('price');
+    
+    if (hasSearchParams) {
+        const searchMessage = document.createElement('div');
+        searchMessage.className = 'search-results-message';
+        
+        let message = 'Результаты поиска';
+        const brand = urlParams.get('brand');
+        const model = urlParams.get('model');
+        const price = urlParams.get('price');
+        
+        if (brand || model || price) {
+            message += ': ';
+            const filters = [];
+            if (brand) filters.push(`Марка: ${brand}`);
+            if (model) filters.push(`Модель: ${model}`);
+            if (price) filters.push(`До ${parseInt(price).toLocaleString('ru-RU')}₽`);
+            message += filters.join(', ');
+        }
+        
+        searchMessage.textContent = message;
+        
+        // Вставляем сообщение перед списком автомобилей
+        const inventorySection = document.querySelector('.inventory .container');
+        const cardsElement = document.querySelector('.cards');
+        if (inventorySection && cardsElement) {
+            inventorySection.insertBefore(searchMessage, cardsElement);
+        }
+    }
+});
+
+// Функция для проверки наличия результатов поиска
+function checkSearchResults() {
+    const carCards = document.querySelectorAll('.card');
+    const noCarsElement = document.querySelector('.no-cars');
+    
+    // Проверяем URL на наличие параметров поиска
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasSearchParams = urlParams.has('brand') || urlParams.has('model') || urlParams.has('price');
+    
+    if (carCards.length === 0 && hasSearchParams && !noCarsElement) {
+        // Показываем сообщение "ничего не найдено"
+        const cardsContainer = document.querySelector('.cards');
+        if (cardsContainer) {
+            const noResultsHTML = `
+                <div class="no-cars" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                    <h3>По вашему запросу ничего не найдено</h3>
+                    <p>Попробуйте изменить параметры поиска</p>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'cars:create_ad' %}" class="btn btn-primary">Разместить объявление</a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-primary">Войдите чтобы разместить</a>
+                    {% endif %}
+                </div>
+            `;
+            cardsContainer.innerHTML = noResultsHTML;
+        }
+    }
+}
+
+// Проверяем результаты при загрузке страницы
+document.addEventListener('DOMContentLoaded', checkSearchResults);
+</script>
+</body>
+</html>

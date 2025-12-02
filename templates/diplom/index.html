@@ -1,0 +1,452 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPrime - Premium Used Cars</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}"> <!-- Подключение внешнего CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="#" class="logo">AutoPrime</a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#inventory">Inventory</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#finance">Finance</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Find Your Dream Car Today</h1>
+      <p>Explore our premium selection of used cars with unbeatable prices and quality assurance.</p>
+      <a href="#inventory" class="btn btn-primary">Browse Inventory</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <section class="search">
+    <div class="container">
+      <div class="form-group">
+        <label for="make">Make</label>
+        <select id="make" class="form-control">
+          <option value="">Any</option>
+          <option value="toyota">Toyota</option>
+          <option value="honda">Honda</option>
+          <option value="ford">Ford</option>
+          <option value="bmw">BMW</option>
+          <option value="mercedes">Mercedes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="model">Model</label>
+        <select id="model" class="form-control">
+          <option value="">Any</option>
+          <option value="camry">Camry</option>
+          <option value="civic">Civic</option>
+          <option value="f150">F-150</option>
+          <option value="x3">X3</option>
+          <option value="c-class">C-Class</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="price">Max Price</label>
+        <input type="number" id="price" class="form-control" placeholder="$">
+      </div>
+      <button class="btn btn-accent">Search</button>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Why Choose AutoPrime?</h2>
+      <div class="grid features">
+        <div class="feature">
+          <div class="icon">🚗</div>
+          <h3>Quality Assurance</h3>
+          <p>Every car undergoes a rigorous inspection to ensure top-notch condition.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💰</div>
+          <h3>Best Prices</h3>
+          <p>We offer competitive pricing with no hidden fees or surprises.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🔧</div>
+          <h3>Expert Service</h3>
+          <p>Our team of certified mechanics provides comprehensive support.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📱</div>
+          <h3>Easy Financing</h3>
+          <p>Get approved for financing quickly with our online tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory" class="section inventory">
+    <div class="container">
+      <h2>Our Inventory</h2>
+      <div class="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="sedan">Sedan</button>
+        <button data-filter="suv">SUV</button>
+        <button data-filter="truck">Truck</button>
+        <button data-filter="luxury">Luxury</button>
+      </div>
+      <div class="cards">
+        <div class="card reveal" data-category="sedan">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+            <div class="badge">Featured</div>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2019 Toyota Camry</div>
+              <div class="price">\$25,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>25,000 miles</li>
+              <li><span class="dot"></span>Automatic</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>Blue</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 1.2k views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" data-category="suv">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2020 Honda CR-V</div>
+              <div class="price">\$28,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>18,000 miles</li>
+              <li><span class="dot"></span>Automatic</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>White</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 950 views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" data-category="truck">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2018 Ford F-150</div>
+              <div class="price">\$35,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>45,000 miles</li>
+              <li><span class="dot"></span>Automatic</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>Black</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 1.5k views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" data-category="luxury">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2021 BMW X3</div>
+              <div class="price">\$45,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>12,000 miles</li>
+              <li><span class="dot"></span>Automatic</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>Silver</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 800 views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" data-category="luxury">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2020 Mercedes C-Class</div>
+              <div class="price">\$42,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>15,000 miles</li>
+              <li><span class="dot"></span>Automatic</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>Gray</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 1.1k views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" data-category="sedan">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Car">
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="title">2017 Honda Civic</div>
+              <div class="price">\$18,000</div>
+            </div>
+            <ul class="specs">
+              <li><span class="dot"></span>35,000 miles</li>
+              <li><span class="dot"></span>Manual</li>
+              <li><span class="dot"></span>Gasoline</li>
+              <li><span class="dot"></span>Red</li>
+            </ul>
+            <div class="meta">
+              <div class="stats">
+                <span class="eye">👁️ 900 views</span>
+                <button class="like">❤️ Like</button>
+              </div>
+              <a href="#" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pagination">
+        <button class="page active">1</button>
+        <button class="page">2</button>
+        <button class="page">3</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <h2>What Our Customers Say</h2>
+      <div class="grid">
+        <div class="testimonial">
+          <p class="quote">"AutoPrime made buying my car so easy! The staff was friendly and the process was seamless."</p>
+          <p class="author">- John Doe</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Great selection and unbeatable prices. I found my dream car here!"</p>
+          <p class="author">- Jane Smith</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Highly recommend! The quality assurance gave me peace of mind."</p>
+          <p class="author">- Mike Johnson</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="grid">
+        <div class="form">
+          <h3>Contact Us</h3>
+          <form>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+        <div class="info">
+          <h3>Get in Touch</h3>
+          <p><span class="icon">📍</span> 123 Main St, Anytown, USA</p>
+          <p><span class="icon">📞</span> (555) 123-4567</p>
+          <p><span class="icon">✉️</span> info@autoprime.com</p>
+          <p>Visit us or give us a call to learn more about our inventory and services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finance" class="section finance">
+    <div class="container">
+      <div class="grid">
+        <div class="calculator">
+          <h3>Finance Calculator</h3>
+          <form>
+            <div class="form-group">
+              <label for="loan-amount">Loan Amount</label>
+              <input type="number" id="loan-amount" class="form-control" placeholder="$" required>
+            </div>
+            <div class="form-group">
+              <label for="interest-rate">Interest Rate (%)</label>
+              <input type="number" id="interest-rate" class="form-control" placeholder="%" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="loan-term">Loan Term (Years)</label>
+              <input type="number" id="loan-term" class="form-control" placeholder="Years" required>
+            </div>
+            <button type="submit" class="btn btn-accent">Calculate</button>
+          </form>
+          <div class="result" id="result">Your monthly payment will appear here.</div>
+        </div>
+        <div class="info">
+          <h3>Financing Options</h3>
+          <p>We offer flexible financing options to fit your budget.</p>
+          <ul>
+            <li>Low interest rates</li>
+            <li>Quick approval process</li>
+            <li>Customizable terms</li>
+            <li>No down payment required</li>
+          </ul>
+          <p>Contact us today to get started!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="logo">AutoPrime</div>
+          <p>Your trusted source for premium used cars.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#inventory">Inventory</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#finance">Finance</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="social">
+            <a href="#"><span>📘</span></a>
+            <a href="#"><span>🐦</span></a>
+            <a href="#"><span>📷</span></a>
+            <a href="#"><span>💼</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 AutoPrime. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('.card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Reveal animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal');
+        }
+      });
+    });
+    cards.forEach(card => observer.observe(card));
+
+    // Finance calculator
+    const form = document.querySelector('#finance form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('loan-amount').value);
+      const rate = parseFloat(document.getElementById('interest-rate').value) / 100 / 12;
+      const term = parseFloat(document.getElementById('loan-term').value) * 12;
+      const payment = (amount * rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+      document.getElementById('result').textContent = `Monthly Payment: $${payment.toFixed(2)}`;
+    });
+  </script>
+</body>
+</html>

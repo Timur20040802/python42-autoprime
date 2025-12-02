@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои объявления - AutoPrime</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+        <header>
+        <div class="container">
+            <a href="{% url 'cars:home' %}" class="logo">AutoPrime</a>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'cars:home' %}">Главная</a></li>
+                    
+                    <!-- Добавьте эту строку -->
+                    <li><a href="{% url 'cars:favorites' %}">❤️ Избранное</a></li>
+                    
+                    <li><a href="{% url 'cars:my_ads' %}">Мои объявления</a></li>
+                    <li><a href="{% url 'cars:create_ad' %}" class="btn btn-primary">+ Разместить объявление</a></li>
+                    {% if user.is_authenticated %}
+                        <li>
+                            <form method="post" action="{% url 'logout' %}" class="logout-form-wrapper">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline">Выход ({{ user.username }})</button>
+                            </form>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <h2>Мои объявления</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %}; margin-bottom: 1rem; padding: 1rem; background: {% if message.tags == 'error' %}#fee%{% else %}#efe{% endif %}; border-radius: var(--border-radius);">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            {% if cars %}
+                <div class="cards">
+                    {% for car in cars %}
+                    <div class="card">
+                        <div class="media">
+                            <img src="{{ car.display_image }}" alt="{{ car.brand }} {{ car.model }}">
+                            <div class="badge {% if car.is_active %}bg-accent{% else %}bg-secondary{% endif %}">
+                                {{ car.is_active|yesno:"Активно,Неактивно" }}
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="title">{{ car.brand }} {{ car.model }} {{ car.year }}</div>
+                                <div class="price">{{ car.price }} ₽</div>
+                            </div>
+                            <ul class="specs">
+                                <li><span class="dot"></span>{{ car.mileage }} км</li>
+                                <li><span class="dot"></span>{{ car.get_transmission_display }}</li>
+                                <li><span class="dot"></span>{{ car.get_fuel_display }}</li>
+                                <li><span class="dot"></span>{{ car.views }} просмотров</li>
+                            </ul>
+                            <div class="meta">
+                                <div class="stats">
+                                    <small>Создано: {{ car.created_at|date:"d.m.Y" }}</small>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <a href="{% url 'cars:car_detail' car.id %}" class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">Просмотр</a>
+                                    <a href="{% url 'cars:edit_ad' car.id %}" class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">Редактировать</a>
+                                    <form method="post" action="{% url 'cars:toggle_ad' car.id %}" style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn {% if car.is_active %}btn-outline{% else %}btn-primary{% endif %}" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+                                            {{ car.is_active|yesno:"Деактивировать,Активировать" }}
+                                        </button>
+                                    </form>
+                                    <a href="{% url 'cars:delete_ad' car.id %}" class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--danger); border-color: var(--danger);">Удалить</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 3rem; background: var(--gray-100); border-radius: var(--border-radius);">
+                    <h3>У вас пока нет объявлений</h3>
+                    <p>Разместите ваше первое объявление о продаже автомобиля</p>
+                    <a href="{% url 'cars:create_ad' %}" class="btn btn-primary">Разместить объявление</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</body>
+</html>
